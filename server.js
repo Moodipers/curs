@@ -5,11 +5,12 @@ const session = require('express-session');
 const bodyParser = require('body-parser');
 const path = require('path');
 
+require('dotenv').config();
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // --- 1. БАЗА ДАННЫХ ---
-const db = new sqlite3.Database('./database.db', (err) => {
+const db = new sqlite3.Database(process.env.DB_URL, (err) => {
     if (err) console.error(err.message);
     console.log('База данных подключена.');
 });
