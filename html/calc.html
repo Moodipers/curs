@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Эко-калькулятор — EcoFuture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/calc.css">
+</head>
+
+<body>
+    <header>
+        <nav class="header_nav">
+            <ul class="nav_list">
+                <li><a href="../html/main.html">EcoFuture</a></li>
+                <div style="display: flex; gap: 100px;">
+                    <li><a href="../html/aboutus.html">О нас</a></li>
+                    <li><a href="../html/calc.html">Эко-расчет</a></li>
+                    <li><a href="../html/achievements.html">Достижения</a></li>
+                </div>
+                <li><a href="../html/login.html"><button class="btn_header">Вход</button></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <section class="card" aria-labelledby="calc-heading">
+            <h1 id="calc-heading">Эко-калькулятор</h1>
+            <p class="lead">Введите простые данные о своей повседневной жизни — калькулятор оценит ваш годовой
+                углеродный след (CO₂e) и даст персональные советы.</p>
+
+            <form id="ecoForm" autocomplete="off" onsubmit="return false;">
+                <div class="form-grid">
+                    <div>
+                        <label>Километров на машине в неделю (автомобиль, км)</label>
+                        <input type="number" id="carKm" min="0" step="1" value="0">
+                        <div class="note">Например, дорога на работу туда-обратно</div>
+                    </div>
+                    <div>
+                        <label>Километров на автобусе/маршрутке в неделю</label>
+                        <input type="number" id="busKm" min="0" step="1" value="0">
+                    </div>
+                    <div>
+                        <label>Километров на поезде/метро в неделю</label>
+                        <input type="number" id="trainKm" min="0" step="1" value="100">
+                    </div>
+                    <div>
+                        <label>Полётов в год — короткие (≈ ≤500 км)</label>
+                        <input type="number" id="flShort" min="0" step="1" value="0">
+                    </div>
+                    <div>
+                        <label>Полётов в год — средние (≈ 500–1500 км)</label>
+                        <input type="number" id="flMed" min="0" step="1" value="0">
+                    </div>
+                    <div>
+                        <label>Полётов в год — дальние (≈ >1500 км)</label>
+                        <input type="number" id="flLong" min="0" step="1" value="0">
+                    </div>
+                    <div>
+                        <label>Электричество (кВт·ч в месяц)</label>
+                        <input type="number" id="elec" min="0" step="1" value="250">
+                    </div>
+                    <div>
+                        <label>Природный газ (м³ в месяц)</label>
+                        <input type="number" id="gas" min="0" step="1" value="50">
+                    </div>
+                    <div class="full">
+                        <label>Тип питания</label>
+                        <select id="diet">
+                            <option value="meat">Мясная/богатая на мясо</option>
+                            <option value="mixed" selected>Смешанная (обычная)</option>
+                            <option value="vegetarian">Вегетарианская</option>
+                            <option value="vegan">Веганская</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Бытовые отходы кг/неделю</label>
+                        <input type="number" id="waste" min="0" step="0.1" value="5">
+                    </div>
+                    <div>
+                        <label>Процент переработки мусора %</label>
+                        <input type="number" id="recycle" min="0" max="100" step="1" value="30">
+                    </div>
+                    <div>
+                        <label>Число человек в доме</label>
+                        <input type="number" id="household" min="1" step="1" value="1">
+                    </div>
+                    <div class="full">
+                        <div class="submit-row">
+                            <button class="btn" id="calcBtn" type="button">Рассчитать</button>
+                            <button class="secondary" id="resetBtn" type="button">Сбросить</button>
+                            <div style="margin-left:auto" class="muted small">Результат — годовые выбросы CO₂e</div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div id="error" style="color:#b30000;margin-top:8px;display:none"></div>
+        </section>
+
+        <aside class="card" aria-live="polite">
+
+            <div style="margin-bottom: 20px; text-align: right;">
+                <a href="../html/history.html" id="historyBtnLink" style="display:none; text-decoration:none;">
+                    <button class="btn" style="background-color: rgb(87, 143, 87); font-size: 0.9rem;">
+                        Моя история
+                    </button>
+                </a>
+            </div>
+
+            <div id="resultsEmpty">
+                <div class="result-title">Ваш результат</div>
+                <div class="muted small">Нажмите «Рассчитать», чтобы увидеть результат</div>
+            </div>
+
+            <div id="results" style="display:none">
+                <div class="result-title">Годовой след</div>
+                <div class="big-number" id="totalKg">— кг CO₂e / год</div>
+                <div class="score" id="scorePill">
+                    <span class="pill low" id="scoreText">—</span>
+                    <div class="muted small" id="scoreExplain">—</div>
+                </div>
+                <div class="breakdown">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Категория</th>
+                                <th style="text-align:right">kg CO₂e/год</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                    <div class="bars" id="barsContainer" aria-hidden="false"></div>
+                    <div class="hint" id="adviceBlock">
+                        <strong>Советы для вас</strong>
+                        <div id="adviceText" style="margin-top:8px">—</div>
+                    </div>
+                    <div class="small">Это приближённая модель, основанная на усреднённых эмпирических коэффициентах.
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+    <footer class="footer">
+        <div class="footer-info">
+            <p class="footer-address">Город Челябинск улица Доватора 30Б офис 32</p>
+            <p class="footer-copyright">© 2025 Все права защищены</p>
+        </div>
+    </footer>
+</body>
+<script src="../js/script.js"></script>
+<script src="../js/calc.js"></script>
+
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/aboutus.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <title>О нас</title>
+</head>
+
+<body>
+
+    <header>
+        <nav class="header_nav">
+            <ul class="nav_list">
+
+                <li><a href="../html/main.html">EcoFuture</a></li>
+
+                <div style="display: flex; gap: 100px;">
+                    <li><a href="../html/aboutus.html">О нас</a></li>
+                    <li><a href="../html/calc.html">Эко-расчет</a></li>
+                    <li><a href="../html/achievements.html">Достижения</a></li>
+                </div>
+
+                <li><a href="../html/login.html"><button class="btn_header" >Вход</button></a></li>
+
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <main>
+            <h1 class="main_title">О нас</h1>
+
+            <h2 class="premain_title">EcoFuture — ваш персональный гид в мире экологической ответственности.</h2>
+            <p class="main_text">
+                Наша компания, основанная в Челябинске — сердце российской промышленности, видит своей задачей не просто
+                информировать, а менять мышление людей. Мы разрабатываем точные и понятные методики расчета углеродного
+                следа для каждого пользователя.
+                <br><br>
+                Но мы не останавливаемся на сухих цифрах. Мы наглядно показываем, что стоит за килограммами CO₂: как
+                ваша поездка на автомобиле влияет на таяние ледников, а выбор продуктов — на вырубку лесов. Мы
+                превращаем абстрактные экологические проблемы в личную историю каждого, давая осознанность и мотивацию
+                действовать. «EcoFuture» — это не просто калькулятор, это мост между вашими повседневными привычками и
+                глобальным здоровьем планеты.
+            </p>
+
+            <div class="container">
+                <div class="gear-container">
+                    <h2>Экологическая энергия</h2>
+                    <p class="gear_bottom">Наведите курсор на шестеренку, чтобы увидеть, как чистая энергия приводит
+                        механизм в движение</p>
+                    <div class="gear" id="mainGear">
+                        <div class="gear-center"></div>
+                    </div>
+                </div>
+
+                <div class="tree-container">
+                    <h2>Рост дерева</h2>
+                    <p class="tree">Нажмите на дерево, чтобы узнать о его пользе для экологии</p>
+                    <div class="tree" onclick="toggleTreeInfo()">
+                        <div class="tree-crown"></div>
+                        <div class="tree-trunk"></div>
+                    </div>
+                    <div class="tree-info" id="treeInfo">
+                        <h3>Польза одного дерева:</h3>
+                        <p>Вырабатывает кислород для 2-х человек</p>
+                        <p>Поглощает CO₂ и очищает воздух</p>
+                        <p>Создает среду обитания для животных</p>
+                        <p>Снижает температуру окружающей среды</p>
+                    </div>
+                </div>
+
+                <div class="slider-container">
+                    <h2>Экологический след</h2>
+                    <p class="slider_bottom">Перемещайте слайдер, чтобы увидеть влияние на окружающую среду</p>
+                    <input type="range" min="1" max="100" value="50" class="slider" id="ecoSlider"
+                        oninput="updateSlider()">
+                    <div class="slider-value" id="sliderValue">50% - Умеренное потребление</div>
+                    <div class="eco-impact" id="ecoImpact">
+                        При умеренном потреблении вы помогаете сохранять природные ресурсы и снижаете выбросы CO₂.
+                    </div>
+                </div>
+            </div>
+    </div>
+        </main>
+        <footer class="footer">
+            <div class="footer-info">
+                <p class="footer-address">Город Челябинск улица Доватора 30Б офис 32</p>
+                <p class="footer-copyright">© 2025 Все права защищены</p>
+            </div>
+        </footer>
+        <script src="../js/script.js"></script>
+</body>
+
+</html>

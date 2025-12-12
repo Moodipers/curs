@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История расчетов | EcoFuture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/history.css">
+</head>
+<body>
+
+<header>
+    <nav class="header_nav">
+        <ul class="nav_list">
+            <li><a href="../html/main.html">EcoFuture</a></li>
+            <div style="display: flex; gap: 100px;">
+                <li><a href="../html/aboutus.html">О нас</a></li>
+                <li><a href="../html/calc.html">Эко-расчет</a></li>
+                <li><a href="../html/achievements.html">Достижения</a></li>
+            </div>
+            <li><a href="../html/login.html"><button class="btn" style="padding: 10px 20px; border-radius: 20px; cursor: pointer;">Вход</button></a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <a href="../html/calc.html" class="btn-back">
+        ← Вернуться к калькулятору
+    </a>
+
+    <div class="history-card">
+        <h1>Ваша история выбросов</h1>
+        
+        <div id="historyContent">
+            <p style="text-align:center">Загрузка данных...</p>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+     <div class="footer-info">
+                <p class="footer-address">Город Челябинск улица Доватора 30Б офис 32</p>
+                <p class="footer-copyright">© 2025 Все права защищены</p>
+            </div>
+</footer>
+
+<script src="../js/history.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

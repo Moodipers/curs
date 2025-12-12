@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | EcoFuture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+
+<header>
+    <nav class="header_nav">
+        <ul class="nav_list">
+            <li><a href="../html/main.html">EcoFuture</a></li>
+            <div style="display: flex; gap: 100px;">
+                <li><a href="../html/aboutus.html">О нас</a></li>
+                <li><a href="../html/calc.html">Эко-расчет</a></li>
+                <li><a href="../html/achievements.html">Достижения</a></li>
+                </div>
+            <li><a href="../html/login.html"><button class="btn_header">Вход</button></a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>Личный кабинет</h1>
+
+    <div class="profile-card">
+        <div class="avatar-circle" id="profileAvatar">?</div>
+        <div class="profile-name" id="profileName">Загрузка...</div>
+        <div class="profile-email" id="profileEmail">...</div>
+    </div>
+
+    <div class="fun-fact-container" id="funFactBlock" style="display:none;">
+        <div class="fact-title">Эко-факт о вас</div>
+        <div class="fact-text" id="factText">...</div>
+        <div class="fact-icon" id="factIcon">🌍</div>
+    </div>
+
+    <div class="history-section">
+        <h2>Последние расчеты</h2>
+        <div class="history-list" id="historyList">
+            <div class="empty-msg">Загрузка истории...</div>
+        </div>
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="../html/history.html" style="color:rgb(87, 143, 87); font-weight:600;">Посмотреть полную историю →</a>
+        </div>
+    </div>
+
+    <div class="logout-container">
+        <button id="logoutBtnRed" class="btn-logout-red">Выйти из аккаунта</button>
+    </div>
+</main>
+
+<footer class="footer">
+            <div class="footer-info">
+                <p class="footer-address">Город Челябинск улица Доватора 30Б офис 32</p>
+                <p class="footer-copyright">© 2025 Все права защищены</p>
+            </div>
+        </footer>
+
+<script src="../js/profile.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>
