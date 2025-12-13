@@ -3,14 +3,13 @@ const sqlite3 = require('sqlite3').verbose();
 const bcrypt = require('bcrypt');
 const session = require('express-session');
 const bodyParser = require('body-parser');
-const axios = require('axios'); // Если используешь внешний API
+const axios = require('axios');
 const path = require('path');
 
 const app = express();
 const PORT = 3000;
 
-// --- КОНСТАНТЫ: СПИСОК ДОСТИЖЕНИЙ ---
-// Мы храним определения здесь, а в БД будем писать только ID выданных наград
+// константы список достижений
 const ACHIEVEMENTS_DEFS = [
     { id: 1, title: 'Первый шаг', desc: 'Сделайте 1 расчет', icon: '🌱', threshold: 1, type: 'count' },
     { id: 2, title: 'Интересующийся', desc: 'Сделайте 3 расчета', icon: '📝', threshold: 3, type: 'count' },
@@ -24,14 +23,14 @@ const ACHIEVEMENTS_DEFS = [
     { id: 10, title: 'Идеал', desc: 'Результат ниже 500 кг', icon: '💎', threshold: 500, type: 'score_below' }
 ];
 
-// --- 1. БАЗА ДАННЫХ ---
+// бдшка
 const db = new sqlite3.Database('./database.db', (err) => {
     if (err) console.error(err.message);
     console.log('База данных подключена.');
 });
 
 db.serialize(() => {
-    // Таблица пользователей
+    // пользователи
     db.run(`CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT,
@@ -40,7 +39,7 @@ db.serialize(() => {
         is_admin INTEGER DEFAULT 0
     )`);
     
-    // Таблица истории
+    // история
     db.run(`CREATE TABLE IF NOT EXISTS history (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id INTEGER,
@@ -50,8 +49,7 @@ db.serialize(() => {
         FOREIGN KEY(user_id) REFERENCES users(id)
     )`);
 
-    // НОВАЯ ТАБЛИЦА: Достижения пользователя
-    // Хранит пару "ID юзера - ID достижения". PRIMARY KEY (user_id, achievement_id) защищает от дублей.
+    // достижения
     db.run(`CREATE TABLE IF NOT EXISTS user_achievements (
         user_id INTEGER,
         achievement_id INTEGER,
@@ -61,7 +59,7 @@ db.serialize(() => {
     )`);
 });
 
-// --- 2. НАСТРОЙКИ ---
+// настройк
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(__dirname)); 
@@ -75,16 +73,13 @@ app.use(session({
 
 // Вспомогательная функция: Проверка и выдача достижений
 function checkAndUnlockAchievements(userId) {
-    // 1. Получаем всю статистику пользователя
     db.all(`SELECT total_co2 FROM history WHERE user_id = ?`, [userId], (err, rows) => {
         if (err || !rows) return;
 
         const count = rows.length;
-        // Если расчетов нет, минимум = бесконечность
         const bestResult = count > 0 ? Math.min(...rows.map(r => r.total_co2)) : Infinity;
         const today = new Date().toLocaleDateString('ru-RU');
 
-        // 2. Проверяем каждое достижение из списка
         ACHIEVEMENTS_DEFS.forEach(ach => {
             let unlocked = false;
 
@@ -94,14 +89,11 @@ function checkAndUnlockAchievements(userId) {
                 unlocked = true;
             }
 
-            // 3. Если условие выполнено, пытаемся записать в БД
             if (unlocked) {
-                // INSERT OR IGNORE проигнорирует запись, если такое достижение у юзера уже есть
                 db.run(`INSERT OR IGNORE INTO user_achievements (user_id, achievement_id, date_unlocked) VALUES (?, ?, ?)`, 
                     [userId, ach.id, today], 
                     (err) => {
                         if (!err) {
-                            // Можно добавить лог, если нужно: console.log(`User ${userId} unlocked achievement ${ach.id}`);
                         }
                     }
                 );
@@ -110,14 +102,13 @@ function checkAndUnlockAchievements(userId) {
     });
 }
 
-// --- 3. API ---
+// апишка
 
-// Регистрация
+// регистрация
 app.post('/api/register', async (req, res) => {
     const { name, email, password } = req.body;
     try {
         const hashedPassword = await bcrypt.hash(password, 10);
-        // Админский доступ для теста
         const isAdmin = email === 'admin@admin.com' ? 1 : 0;
 
         db.run(`INSERT INTO users (name, email, password, is_admin) VALUES (?, ?, ?, ?)`, 
@@ -133,7 +124,7 @@ app.post('/api/register', async (req, res) => {
     } catch (e) { res.status(500).json({ error: "Ошибка сервера" }); }
 });
 
-// Вход
+// вход
 app.post('/api/login', (req, res) => {
     const { email, password } = req.body;
     db.get(`SELECT * FROM users WHERE email = ?`, [email], async (err, user) => {
@@ -150,13 +141,13 @@ app.post('/api/login', (req, res) => {
     });
 });
 
-// Выход
+// выход
 app.post('/api/logout', (req, res) => {
     req.session.destroy();
     res.json({ success: true });
 });
 
-// Проверка статуса
+// проверка статуса
 app.get('/api/check-auth', (req, res) => {
     if (req.session.userId) {
         res.json({ authenticated: true, name: req.session.userName, isAdmin: req.session.isAdmin === 1 });
@@ -165,7 +156,7 @@ app.get('/api/check-auth', (req, res) => {
     }
 });
 
-// Профиль
+// профиль
 app.get('/api/get-profile', (req, res) => {
     if (!req.session.userId) return res.status(401).json({ error: "Не авторизован" });
     db.get(`SELECT name, email FROM users WHERE id = ?`, [req.session.userId], (err, row) => {
@@ -175,7 +166,7 @@ app.get('/api/get-profile', (req, res) => {
 });
 
 
-// Сохранение расчета (ОБНОВЛЕНО: ТЕПЕРЬ ТРИГГЕРИТ ПРОВЕРКУ ДОСТИЖЕНИЙ)
+// сохранение расчета
 app.post('/api/save-calc', (req, res) => {
     if (!req.session.userId) return res.status(401).json({ error: "Не авторизован" });
     const { totalKg, breakdown } = req.body;
@@ -183,10 +174,9 @@ app.post('/api/save-calc', (req, res) => {
     
     db.run(`INSERT INTO history (user_id, date, total_co2, breakdown) VALUES (?, ?, ?, ?)`,
         [req.session.userId, date, totalKg, JSON.stringify(breakdown)],
-        function(err) { // Используем function, чтобы работал 'this' если нужно, но здесь не обязательно
+        function(err) {
             if (err) return res.status(500).json({ error: "Ошибка" });
             
-            // ВАЖНО: После успешного сохранения запускаем проверку достижений
             checkAndUnlockAchievements(req.session.userId);
             
             res.json({ success: true });
@@ -194,7 +184,7 @@ app.post('/api/save-calc', (req, res) => {
     );
 });
 
-// История
+// история
 app.get('/api/get-history', (req, res) => {
     if (!req.session.userId) return res.status(401).json({ error: "Не авторизован" });
     db.all(`SELECT date, total_co2 FROM history WHERE user_id = ? ORDER BY id DESC`, 
@@ -202,32 +192,27 @@ app.get('/api/get-history', (req, res) => {
     );
 });
 
-// Получение достижений (ОБНОВЛЕНО: ЧИТАЕТ ИЗ БД)
+// получение достижений 
 app.get('/api/get-achievements', (req, res) => {
     if (!req.session.userId) return res.status(401).json({ error: "Не авторизован" });
 
-    // Запрашиваем из БД список ID достижений, которые есть у этого пользователя
     db.all(`SELECT achievement_id FROM user_achievements WHERE user_id = ?`, [req.session.userId], (err, rows) => {
         if (err) return res.status(500).json({ error: "Ошибка БД" });
 
-        // Создаем Set (набор) ID для быстрого поиска. Например: {1, 2, 7}
         const unlockedIds = new Set(rows.map(r => r.achievement_id));
 
-        // Формируем финальный список для фронтенда
-        // Берем статичное определение и добавляем поле unlocked: true/false
         const response = ACHIEVEMENTS_DEFS.map(ach => ({
             id: ach.id,
             title: ach.title,
             desc: ach.desc,
             icon: ach.icon,
-            unlocked: unlockedIds.has(ach.id) // True, если ID есть в базе
+            unlocked: unlockedIds.has(ach.id)
         }));
 
         res.json(response);
     });
 });
 
-// Внешний API (если нужен)
 app.get('/api/external/countries', async (req, res) => {
     try {
         const response = await axios.get('https://api.footprintnetwork.org/v1/countries', {
