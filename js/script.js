@@ -1,4 +1,3 @@
-// js/script.js - Обновленный с Профилем
 
 document.addEventListener('DOMContentLoaded', () => {
     checkAuthStatusGlobal();
@@ -11,7 +10,7 @@ function checkAuthStatusGlobal() {
     fetch('/api/check-auth')
         .then(res => res.json())
         .then(data => {
-            // 1. Вход/Выход
+            // вход выход
             const loginLink = document.querySelector('a[href*="login.html"]');
             
             if (data.authenticated && loginLink) {
@@ -25,10 +24,10 @@ function checkAuthStatusGlobal() {
                         .then(() => window.location.reload());
                 });
 
-                // 2. Добавляем пункты меню
+                
                 addNavLink('achievements.html', 'Достижения');
                 
-                // НОВОЕ: Ссылка на Профиль
+                
                 addNavLink('profile.html', 'Профиль');
             }
         })
@@ -45,7 +44,7 @@ function addNavLink(filename, text) {
     }
 }
 
-// Старые функции для About Us
+// фции для о нас
 function createGearTeeth() {
     const gear = document.getElementById('mainGear');
     if(!gear) return;
